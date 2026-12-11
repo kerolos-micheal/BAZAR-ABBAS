@@ -1,0 +1,238 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+}
+
+.page {
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  place-items: center;
+  overflow-x: clip;
+  color: #27221e;
+  background: radial-gradient(ellipse at 50% 0%, #fff8f1 0%, #f4eee9 54%, #ece6e1 100%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.experience {
+  min-width: 0;
+}
+
+.brand-header {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #ad802b;
+  font-family: Georgia, "Times New Roman", "Noto Naskh Arabic", serif;
+  font-size: clamp(1.05rem, 4vw, 1.25rem);
+  font-weight: 700;
+}
+
+h1 {
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(2.25rem, 8vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.brand-intro {
+  max-width: 590px;
+  margin: 12px 0 0;
+  color: #6f655c;
+  font-size: clamp(1.05rem, 3.5vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.instruction-copy h2 {
+  margin: 0 0 8px;
+  color: #27221e;
+  font-size: clamp(1.5rem, 5.5vw, 2.15rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.instruction-copy p {
+  max-width: 600px;
+  margin: 0;
+  color: #746d66;
+  font-family: Arial, sans-serif;
+  font-size: clamp(.9rem, 2.8vw, 1rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.photo-frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 6px solid #fff;
+  border-radius: clamp(18px, 4vw, 28px);
+  background: #e5ddd5;
+  box-shadow: 0 18px 48px #45352a18;
+}
+
+.before-image {
+  z-index: 0;
+  clip-path: inset(0 0 0 0);
+}
+
+.after-image {
+  z-index: 1;
+  clip-path: inset(100% 0 0 0);
+}
+
+.before-image.is-wiped {
+  clip-path: inset(0 0 100% 0);
+}
+
+.after-image.is-revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+.listening-glow {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0 #e9a57b99;
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% { box-shadow: inset 0 0 0 10px #e9a57b00; }
+}
+
+.status {
+  min-height: 1.35em;
+  margin: 10px 0 8px;
+  color: #71646a;
+  font-family: Arial, sans-serif;
+  font-size: .95rem;
+}
+
+.mic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  background: #b1842b;
+  box-shadow: 0 7px 18px #92702b30;
+  font: 700 1rem Arial, sans-serif;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.mic-button:hover {
+  transform: translateY(-2px);
+  background: #9b7124;
+  box-shadow: 0 10px 22px #92702b40;
+}
+
+.mic-button:focus-visible {
+  outline: 3px solid #33261f;
+  outline-offset: 4px;
+}
+
+.prompt {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  max-height: 0;
+  margin-inline: auto;
+  overflow: hidden;
+  color: #a9664a;
+  font: 700 .9rem Arial, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-5px);
+  transition: max-height 250ms ease, opacity 250ms ease, transform 250ms ease, margin 250ms ease;
+}
+
+.prompt.is-visible {
+  max-height: 72px;
+  min-height: 72px;
+  margin-top: 12px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.prompt-arrow {
+  display: block;
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+  animation: point-down 800ms ease-in-out infinite alternate;
+}
+
+@keyframes point-down {
+  to { transform: translateY(4px); }
+}
+
+@media (max-width: 359px) {
+  .photo-frame { border-width: 4px; }
+  .mic-button { border-radius: 14px; }
+}
+
+@media (max-width: 639px) {
+  .eyebrow { margin-bottom: 4px; }
+
+  h1 {
+    font-size: clamp(1.95rem, 7vw, 2.4rem);
+    line-height: 1.02;
+  }
+
+  .brand-intro {
+    margin-top: 6px;
+    font-size: clamp(.95rem, 3.6vw, 1.05rem);
+    line-height: 1.35;
+  }
+
+  .instruction-copy h2 {
+    margin-bottom: 4px;
+    font-size: clamp(1.35rem, 5.5vw, 1.55rem);
+    line-height: 1.1;
+  }
+
+  .instruction-copy p {
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+
+  .photo-frame {
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
+  }
+}
+
+@media (min-width: 640px) {
+  .status { margin: 16px 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .photo { transition-duration: 1200ms !important; }
+}
